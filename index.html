@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcus Ramos, desenvolvedor</title>
+<meta name="description" content="Desenvolvedor web e estudante de Ciência da Computação na UNP. Sistemas web completos, da tela ao banco de dados.">
+<link rel="canonical" href="https://marcusramos.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://marcusramos.vercel.app/">
+<meta property="og:title" content="Marcus Ramos, desenvolvedor web">
+<meta property="og:description" content="Desenvolvedor web e estudante de Ciência da Computação na UNP. Sistemas web completos, da tela ao banco de dados.">
+<meta property="og:image" content="https://marcusramos.vercel.app/img/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--k:#0a0a0a;--p:#f4f4f4;--m:#a6a6a6;--l:#2a2a2a;--fade:linear-gradient(180deg,#fff 0,#e2e2e2 22%,#8f8f8f 50%,#2b2b2b 78%,#0a0a0a 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--p);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #8f8f8f;outline-offset:4px;border-radius:4px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+.w{width:min(1240px,100% - clamp(32px,9vw,120px));margin-inline:auto}
+
+/* capa: lanterna */
+.topo{position:relative;padding-top:16px;color:#fff;font-size:15px;font-weight:600}
+.topo nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.topo a{text-decoration:none;padding:10px 0}.topo a:hover{text-decoration:underline}
+.luz{position:relative;min-height:max(100svh,600px);background:#0a0a0a;overflow:clip;display:flex;flex-direction:column;isolation:isolate;touch-action:pan-y;cursor:pointer}
+.luz::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.72) 0,transparent 17%,transparent 40%,rgba(10,10,10,.74) 68%,rgba(10,10,10,.9) 100%)}
+.parede{position:absolute;z-index:-2;inset:-22% -14%;display:flex;gap:26px;transform:rotate(-11deg);justify-content:center}
+.parede div{flex:none;width:clamp(170px,19vw,290px);display:grid;gap:26px;align-content:start}.parede div:nth-child(even){margin-top:-190px}
+.parede img{width:100%;border-radius:20px}.parede .lg{aspect-ratio:4/5;object-fit:cover;object-position:0 0}
+.foco{position:absolute;z-index:-1;left:0;top:0;width:320vmax;height:320vmax;margin:-160vmax 0 0 -160vmax;background:radial-gradient(circle,transparent 13vmax,rgba(10,10,10,.45) 21vmax,rgba(10,10,10,.9) 33vmax,#0a0a0a 50vmax);will-change:transform}
+.pe{margin-top:auto;padding:0 max(4.5vw,16px) max(4.5vw,28px)}
+.pe h1{color:#fff;font-weight:900;font-stretch:125%;font-size:min(12vw,24svh);line-height:.82;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+.sob{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;margin-top:clamp(22px,3.4svh,40px);font-size:clamp(18px,1.7vw,24px);line-height:1.3}
+.sob p{max-width:26ch;font-weight:600}
+.qual{display:block;flex:none;width:min(20em,100%);padding-top:12px;border-top:2px solid #fff;text-decoration:none}
+.qual b{display:block;font-weight:800}.qual span{display:block;font-size:16px;color:#cfcfcf}.qual:hover b{text-decoration:underline}
+
+/* apresentação */
+.oi{padding-block:clamp(56px,8vw,112px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.oi p{font-size:clamp(21px,2.5vw,32px);line-height:1.32;font-weight:500;letter-spacing:-.012em;text-wrap:pretty}
+.links{display:grid}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--l);text-decoration:none;font-weight:600;transition:padding .2s}
+.links a:last-child{border-bottom:1px solid var(--l)}
+.links a span{color:var(--m);font-weight:400;overflow-wrap:anywhere;text-align:right}
+.links a:hover{padding-inline:10px;background:#fff;color:#0a0a0a}.links a:hover span{color:#444}
+
+/* projetos */
+.pj{padding-bottom:clamp(72px,10vw,144px)}
+.palco{position:relative;overflow:hidden;border-radius:clamp(16px,2vw,28px);height:clamp(380px,56vw,720px)}
+.pj h2{font-weight:900;font-stretch:125%;font-size:clamp(34px,6vw,76px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);padding-top:clamp(28px,3.4vw,48px)}
+.info .txt{color:#d2d2d2;margin-top:18px;max-width:56ch}
+.info .st{margin-top:18px;font-size:15px;color:var(--m)}
+.info .st a{color:#fff;font-weight:600}
+.fez li{padding:13px 0;border-top:1px solid var(--l);font-size:16px;line-height:1.45}
+.fez b{font-weight:700;color:#fff}.fez{color:var(--m)}
+.tec{margin-top:4px;padding-top:13px;border-top:1px solid var(--l);font-size:15px;color:#fff;font-weight:600}
+.tela{position:absolute;box-shadow:0 30px 70px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.3)}
+.pc{border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#111;padding-top:clamp(14px,1.8vw,24px);overflow:hidden}
+.pc::before{content:"";position:absolute;left:12px;top:clamp(4px,.6vw,8px);width:clamp(6px,.62vw,8px);aspect-ratio:1;border-radius:50%;background:#555;box-shadow:clamp(11px,1.1vw,15px) 0 #555,clamp(22px,2.2vw,30px) 0 #555}
+.pc img{width:100%}
+.cel{border-radius:clamp(20px,2.6vw,38px);background:#050505;padding:clamp(4px,.55vw,8px);border:1px solid #4a4a4a;overflow:hidden}
+.cel img{width:100%;border-radius:clamp(16px,2.1vw,31px)}
+.a{background:var(--fade)}
+.b{background:linear-gradient(90deg,#0f0f0f,#4b4b4b 38%,#d9d9d9 100%)}
+.c{background:radial-gradient(120% 130% at 85% 0,#fff 0,#a9a9a9 24%,#3a3a3a 56%,#101010 100%)}
+.d{background:linear-gradient(0deg,#ededed 0,#8b8b8b 40%,#161616 100%);height:clamp(260px,40vw,500px)}
+
+/* stack */
+.ti{font-weight:900;font-stretch:125%;font-size:clamp(28px,4.2vw,52px);line-height:1;letter-spacing:-.03em}
+.uso{padding-block:clamp(56px,8vw,112px);background:linear-gradient(180deg,#0a0a0a,#1d1d1d)}
+.uso dl{margin-top:clamp(28px,4vw,56px)}
+.uso dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1.3fr);gap:6px 32px;padding:20px 0;border-top:1px solid #3a3a3a}
+.uso dt{color:var(--m)}
+.uso dd{font-size:clamp(18px,1.9vw,23px);font-weight:600;line-height:1.35}
+.uso dd+dd{font-size:15px;font-weight:400;color:var(--m);align-self:center}
+
+/* formação */
+.est{background:linear-gradient(180deg,#1d1d1d 0,#6d6d6d 38%,#e6e6e6 78%,#fff);color:#0a0a0a;padding-block:clamp(72px,10vw,150px) clamp(56px,7vw,96px)}
+.est .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px)}
+.fic{background:#0a0a0a;color:var(--p);border-radius:clamp(16px,2vw,28px);padding:clamp(24px,3.4vw,48px)}
+.fic+.fic{background:#fff;color:#0a0a0a}
+.fic h3{font-size:clamp(22px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em;font-weight:800;font-stretch:112%}
+.fic p{margin-top:16px}.fic p{color:#bdbdbd}.fic+.fic p{color:#3a3a3a}
+
+/* contato */
+.fim{background:#fff;color:#0a0a0a;padding-bottom:0}
+.fim .w{padding-bottom:clamp(40px,5vw,72px)}
+.fim p{max-width:22ch;font-weight:900;font-stretch:125%;font-size:clamp(28px,4.2vw,52px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.mail{display:inline-block;font-weight:600;font-size:clamp(17px,1.6vw,21px);margin:22px 0 26px;padding:6px 0}
+.mail:hover{text-decoration-thickness:2px}
+.bt{display:flex;flex-wrap:wrap;gap:12px}
+.bt a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:99px;background:#0a0a0a;color:#fff;font-weight:700;text-decoration:none}
+.bt a+a{background:none;color:#0a0a0a;border:2px solid #0a0a0a}
+.bt a:hover{background:#4a4a4a;color:#fff;border-color:#4a4a4a}
+footer{background:#0a0a0a;color:var(--m);font-size:14px;padding-block:26px}
+
+@media(max-width:760px){
+ .oi,.info,.est .w{grid-template-columns:minmax(0,1fr)}
+ .uso dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .pe h1{font-size:15.6vw}.sob{display:block}.qual{margin-top:20px}
+ .palco{height:82vw}.palco.d{height:54vw}
+ .a .pc,.c .pc{width:88%!important;left:4%!important;top:7%!important}
+ .a .cel:nth-of-type(2){display:none}
+ .a .cel,.c .cel{width:37%!important;right:4%!important;top:24%!important}
+ .b .cel{width:38%!important;top:26%!important}.b .cel:nth-of-type(1){left:-5%!important}.b .cel:nth-of-type(2){left:31%!important;top:8%!important;z-index:1}.b .cel:nth-of-type(3){left:67%!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="luz" id="luz">
+  <div class="parede" id="parede" aria-hidden="true"></div>
+  <div class="foco" id="foco" aria-hidden="true"></div>
+  <div class="topo"><div class="w" style="display:flex;justify-content:space-between;align-items:center">
+    <span>Natal, RN</span>
+    <nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#contato">Contato</a></nav>
+  </div></div>
+  <div class="pe">
+    <h1>Marcus<br>Ramos</h1>
+    <div class="sob"><p>Desenvolvedor web. Passe a luz para ver o que eu construí.</p>
+    <a class="qual" id="qual" href="#md"><b>MD Transportes</b><span>Ver o sistema da transportadora</span></a></div>
+  </div>
+</header>
+
+<main>
+<section class="w oi">
+  <p>Sou desenvolvedor web e estudo Ciência da Computação na UNP. Faço sistemas inteiros, da tela no celular ao banco de dados. Procuro estágio ou primeiro emprego em tecnologia.</p>
+  <div class="links">
+    <a href="mailto:marcusvramos123@gmail.com">E-mail <span>marcusvramos123@gmail.com</span></a>
+    <a href="/curriculo-marcus-ramos.pdf" target="_blank">Currículo <span>PDF, uma página</span></a>
+    <a href="https://www.linkedin.com/in/marcus-ramos-b190b2234" target="_blank" rel="noopener">LinkedIn <span>marcus-ramos</span></a>
+    <a href="https://github.com/marcusvramos123-droid" target="_blank" rel="noopener">GitHub <span>marcusvramos123-droid</span></a>
+  </div>
+</section>
+
+<div id="projetos">
+<article class="w pj" id="md">
+  <div class="palco a">
+    <div class="tela pc" style="left:5%;top:9%;width:74%"><img src="img/md-site.webp" width="1600" height="1000" alt="Site da MD Transportes"></div>
+    <div class="tela cel" style="right:21%;top:33%;width:20.5%"><img src="img/md-rastreio.webp" width="640" height="1385" loading="lazy" alt="Tela em que o cliente acompanha a entrega"></div>
+    <div class="tela cel" style="right:4%;top:17%;width:23.5%"><img src="img/md-gestao.webp" width="640" height="1385" loading="lazy" alt="Aplicativo MD Gestão com o funil de pedidos"></div>
+  </div>
+  <div class="info">
+    <div>
+      <h2>MD Transportes</h2>
+      <p class="txt">O sistema inteiro de uma transportadora de Manaus: o site, o aplicativo do cliente, o do dono e o da equipe. Os quatro usam o mesmo banco de dados, em tempo real, do pedido até a entrega.</p>
+      <p class="st"><a href="https://bright-klepon-70c3d3.netlify.app" target="_blank" rel="noopener">Abrir o site</a>. A versão 2 está em testes.</p>
+    </div>
+    <div>
+      <ul class="fez">
+        <li><b>Pedido:</b> cotação em três etapas, preço sugerido e aprovação do dono antes de chegar ao cliente.</li>
+        <li><b>Entrega:</b> leitura do código de barras da nota e foto do canhoto assinado.</li>
+        <li><b>Equipe:</b> ponto com selfie, horário e localização.</li>
+        <li><b>Segurança:</b> 35 ataques simulados contra o sistema, 35 bloqueados.</li>
+      </ul>
+      <p class="tec">JavaScript, Firebase, PWA, Netlify Functions, Web Push</p>
+    </div>
+  </div>
+</article>
+
+<article class="w pj" id="jache">
+  <div class="palco b">
+    <div class="tela cel" style="left:7%;top:20%;width:25%"><img src="img/ja-painel.webp" width="640" height="1385" loading="lazy" alt="Jaché: painel da portaria"></div>
+    <div class="tela cel" style="left:37.5%;top:8%;width:25%"><img src="img/ja-portaria.webp" width="640" height="1385" loading="lazy" alt="Jaché: fila de encomendas aguardando retirada"></div>
+    <div class="tela cel" style="left:68%;top:20%;width:25%"><img src="img/ja-morador.webp" width="640" height="1385" loading="lazy" alt="Jaché: encomendas vistas pelo morador"></div>
+  </div>
+  <div class="info">
+    <div>
+      <h2>Jaché</h2>
+      <p class="txt">Controle de encomendas para portaria de condomínio de casas. O porteiro registra o pacote, o morador recebe o aviso no celular e retira com um código de uso único. O síndico acompanha tudo.</p>
+      <p class="st">Desenhado para o Condomínio Parque Morumbi, em Parnamirim. Versão de demonstração pronta.</p>
+    </div>
+    <div>
+      <ul class="fez">
+        <li><b>Entrada:</b> Face ID ou conta Google.</li>
+        <li><b>Portaria:</b> leitura do código do pacote e retirada de várias encomendas de uma vez.</li>
+        <li><b>Morador:</b> cadastra o rastreio e o sistema reconhece o pacote quando ele chega.</li>
+        <li><b>Qualidade:</b> 284 testes automatizados, todos passando.</li>
+      </ul>
+      <p class="tec">Node.js, Fastify, PostgreSQL, WebAuthn, Web Push, Docker</p>
+    </div>
+  </div>
+</article>
+
+<article class="w pj" id="mylon">
+  <div class="palco d">
+    <div class="tela pc" style="left:8%;right:8%;top:13%"><img src="img/mylon.webp" width="1600" height="500" loading="lazy" alt="Painel do mylon-back com 48 de 48 testes aprovados"></div>
+  </div>
+  <div class="info">
+    <div>
+      <h2>mylon-back</h2>
+      <p class="txt">Servidor de um assistente pessoal, feito para várias contas usarem o mesmo sistema sem uma enxergar os dados da outra. A separação acontece dentro do próprio banco de dados.</p>
+      <p class="st">Projeto pessoal de estudo em backend.</p>
+    </div>
+    <div>
+      <ul class="fez">
+        <li><b>Sessão:</b> se um token já usado reaparece, todas as sessões daquela família são encerradas.</li>
+        <li><b>Rastro:</b> toda ação negada fica registrada em um histórico que não pode ser alterado.</li>
+        <li><b>Qualidade:</b> 27 endpoints e 48 testes aprovados com PostgreSQL real.</li>
+      </ul>
+      <p class="tec">Fastify, Drizzle, PostgreSQL 16, WebSocket</p>
+    </div>
+  </div>
+</article>
+</div>
+
+<section class="uso" id="stack"><div class="w">
+  <h2 class="ti">O que eu uso, e onde</h2>
+  <dl>
+    <div><dt>Tela</dt><dd>JavaScript, HTML, CSS, Tailwind, PWA</dd><dd>MD, Jaché</dd></div>
+    <div><dt>Servidor</dt><dd>Node.js, Fastify, funções serverless</dd><dd>Jaché, mylon-back, MD</dd></div>
+    <div><dt>Banco de dados</dt><dd>PostgreSQL, Firebase Firestore</dd><dd>Jaché, mylon-back, MD</dd></div>
+    <div><dt>Login e segurança</dt><dd>WebAuthn, Firebase Auth, regras de acesso por linha</dd><dd>Jaché, MD, mylon-back</dd></div>
+    <div><dt>Testes e publicação</dt><dd>Playwright, node:test, Git, GitHub, Netlify, Docker</dd><dd>MD, Jaché, mylon-back</dd></div>
+  </dl>
+</div></section>
+
+<section class="est"><div class="w">
+  <div class="fic"><h3>Ciência da Computação na Universidade Potiguar</h3><p>Bacharelado em andamento, 5º período. A faculdade me dá a base: algoritmos, estrutura de dados e banco de dados. Os projetos me obrigam a usar.</p></div>
+  <div class="fic"><h3>Desenvolvo com apoio de IA</h3><p>Uso assistentes de código para construir e revisar mais rápido. Quem conversa com o cliente, decide o que entra, testa e responde pelo resultado sou eu.</p></div>
+</div></section>
+
+<section class="fim" id="contato"><div class="w">
+  <p>Tem uma vaga ou um sistema para fazer?</p>
+  <a class="mail" href="mailto:marcusvramos123@gmail.com">marcusvramos123@gmail.com</a>
+  <div class="bt"><a href="https://www.linkedin.com/in/marcus-ramos-b190b2234" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/marcusvramos123-droid" target="_blank" rel="noopener">GitHub</a><a href="/curriculo-marcus-ramos.pdf" target="_blank">Currículo</a></div>
+</div></section>
+</main>
+<footer><div class="w">Marcus Vinicius Ramos Silveira. As telas mostram dados de demonstração.</div></footer>
+<script>
+{const $=i=>document.getElementById(i),lu=$('luz'),fo=$('foco'),qu=$('qual'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pj={md:['MD Transportes','Ver o sistema da transportadora'],jache:['Jaché','Ver o controle de encomendas'],mylon:['mylon-back','Ver o servidor']};
+const im=[['md-gestao','md'],['ja-portaria','jache'],['md-equipe','md'],['mylon','mylon'],['ja-morador','jache'],['md-rastreio','md'],['ja-painel','jache']];
+$('parede').innerHTML=Array.from({length:7},(_,c)=>'<div>'+Array.from({length:5},(_,l)=>{const[a,q]=im[(c*2+l*3)%7];return'<img alt="" data-q="'+q+'" src="img/'+a+'.webp" '+(q==='mylon'?'class="lg" width="1600" height="500"':'width="640" height="1385"')+'>'}).join('')+'</div>').join('');
+let x=0,y=0,tx=0,ty=0,ult=-1e9,on=false,q='md',f=0;
+lu.onpointermove=lu.onpointerdown=e=>{const r=lu.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;ult=performance.now()};
+// no mouse, clicar numa tela acesa leva ao projeto; no toque, use o link
+lu.onclick=e=>{if(e.pointerType==='mouse'&&!e.target.closest('a'))$(q).scrollIntoView()};
+function acende(){const r=lu.getBoundingClientRect(),t=document.elementsFromPoint(r.left+x,r.top+y).find(e=>e.dataset&&e.dataset.q);
+ if(t&&t.dataset.q!==q){q=t.dataset.q;qu.href='#'+q;qu.firstChild.textContent=pj[q][0];qu.lastChild.textContent=pj[q][1]}}
+function anda(t){if(scrollY<innerHeight){const W=lu.offsetWidth,H=lu.offsetHeight;
+ if(t-ult>2500){tx=W*(.56+(calmo?0:.32*Math.sin(t/2600)));ty=H*(.34+(calmo?0:.13*Math.sin(t/1700)))}
+ if(!on){on=true;x=calmo?tx:-W*.3;y=H*.3}
+ x+=(tx-x)*.08;y+=(ty-y)*.08;fo.style.transform='translate3d('+x+'px,'+y+'px,0)';if(++f%8===0)acende()}
+ requestAnimationFrame(anda)}requestAnimationFrame(anda)}
+</script>
+</body>
+</html>
